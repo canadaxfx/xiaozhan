@@ -239,6 +239,30 @@ font-size:1.8rem;
 margin-bottom:.3rem
 }
 
+.brand-row {
+display:flex;
+align-items:center;
+justify-content:center;
+gap:12px
+}
+
+.brand-row h1 {
+margin:0
+}
+
+.brand-logo {
+height:70px;
+width:auto;
+flex:none
+}
+
+@media (max-width: 768px) {
+.brand-logo { height:48px }
+.brand-row { gap:8px }
+.header-content { padding-top:50px }
+.brand-row h1 { white-space:normal; max-width:calc(90vw - 60px); text-align:left }
+}
+
 .header-content p {
 font-size:.9rem;
 margin:.3rem 0
@@ -711,8 +735,10 @@ if (location.hostname.includes('github.io') && !localStorage.getItem('cfBannerDi
     
     <!-- Header content in a wrapper for z-index control -->
     <div class="header-content">
-        <img src="images/logos/logo.jpg" alt="Xiao Zhan" class="profile-img" id="profile-img">
-        <h1>Xiao Zhan Social Media Hub</h1>
+        <div class="brand-row">
+            <img src="images/logos/canadaxfx-logo.png" alt="CanadaXFX" class="brand-logo" width="237" height="200">
+            <h1>Xiao Zhan Social Media Hub</h1>
+        </div>
         <p>XZ's official social media all in one place</p>
 	<p style="margin-top: 10px; font-size: 0.85rem;">
         Welcome to visit: 
