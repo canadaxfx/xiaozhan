@@ -178,7 +178,7 @@ line-height:1.6
 }
 
 header {
-background-color:var(--primary-color);
+background-color:#3a2a18;
 color:#fff;
 text-align:center;
 padding:1rem 0;
@@ -187,36 +187,56 @@ overflow:hidden;
 min-height:180px
 }
 
-.header-bg-carousel {
-position:absolute;
-top:0;
-left:0;
-width:100%;
-height:100%;
-z-index:1;
-overflow:hidden
+/* Drifting film strip (same design as XZYT / XZWorks) */
+.hero-strip-wrap {
+position:absolute;inset:0;z-index:1;overflow:hidden
 }
 
-.image-strip {
-position:absolute;
-top:0;
-left:0;
-height:100%;
-display:flex;
+.hero-strip {
+position:absolute;top:50%;transform:translateY(-50%);
+display:flex;gap:0;height:100%;
+animation:hero-drift 40s linear infinite;
 will-change:transform;
-backface-visibility:hidden;
-transform:translateZ(0)
+background:#3a2a18;
+border-top:3px solid #3a2a18;
+border-bottom:3px solid #3a2a18
 }
 
-.image-strip img {
-height:100%;
-width:auto;
-object-fit:cover;
-flex-shrink:0;
--webkit-backface-visibility:hidden;
--moz-backface-visibility:hidden;
--webkit-perspective:1000;
--moz-perspective:1000
+.hero-strip::before,.hero-strip::after {
+content:'';position:absolute;left:0;right:0;height:17px;
+background-color:#3a2a18;
+background-image:repeating-linear-gradient(to right,transparent 0 4px,#FFE07A 4px 13px,transparent 13px 17px);
+background-size:100% 8px;background-repeat:no-repeat;background-position:center;
+z-index:3;pointer-events:none;
+box-shadow:inset 0 0 0 1px rgba(0,0,0,0.2)
+}
+
+.hero-strip::before { top:0 }
+.hero-strip::after { bottom:0 }
+
+.hero-strip .still {
+flex:0 0 auto;aspect-ratio:2/3;height:calc(100% - 42px);margin:21px 4px;
+border-radius:2px;overflow:hidden;position:relative;background:#1a1a24;
+box-shadow:inset 0 0 0 1px rgba(243,227,194,0.18),0 4px 18px rgba(0,0,0,.4)
+}
+
+.hero-strip .still img {
+width:100%;height:100%;object-fit:cover;object-position:center 15%;
+filter:saturate(.92) contrast(.96);display:block
+}
+
+@keyframes hero-drift {
+from { transform:translate(0,-50%) }
+to { transform:translate(-50%,-50%) }
+}
+
+@media (prefers-reduced-motion:reduce) {
+.hero-strip { animation:none }
+}
+
+@media (max-width:768px) {
+.hero-strip::before,.hero-strip::after { height:12px;background-size:100% 6px }
+.hero-strip .still { height:calc(100% - 24px);margin:12px 4px }
 }
 
 .header-overlay {
@@ -752,11 +772,51 @@ if (location.hostname.includes('github.io') && !localStorage.getItem('cfBannerDi
 
     <!-- HEADER SECTION -->
     <header>
-    <!-- Background carousel that sits behind everything -->
-    <div class="header-bg-carousel">
-        <!-- Images will be added here dynamically -->
-        <div class="image-strip"></div>
-    </div>
+    <!-- drifting film strip (same as XZYT) -->
+        <div class="hero-strip-wrap" aria-hidden="true">
+            <div class="hero-strip">
+                <div class="still"><img src="images/stills/xiao-zhan1-1.jpg" alt="" loading="eager" decoding="async"></div>
+                <div class="still"><img src="images/stills/xiao-zhan1-2.jpg" alt="" loading="lazy" decoding="async"></div>
+                <div class="still"><img src="images/stills/xiao-zhan1-3.jpg" alt="" loading="lazy" decoding="async"></div>
+                <div class="still"><img src="images/stills/xiao-zhan1-4.jpg" alt="" loading="lazy" decoding="async"></div>
+                <div class="still"><img src="images/stills/xiao-zhan1-5.jpg" alt="" loading="lazy" decoding="async"></div>
+                <div class="still"><img src="images/stills/xiao-zhan1-6.jpg" alt="" loading="lazy" decoding="async"></div>
+                <div class="still"><img src="images/stills/xiao-zhan1-7.jpg" alt="" loading="lazy" decoding="async"></div>
+                <div class="still"><img src="images/stills/xiao-zhan1-8.jpg" alt="" loading="lazy" decoding="async"></div>
+                <div class="still"><img src="images/stills/xiao-zhan1-9.jpg" alt="" loading="lazy" decoding="async"></div>
+                <div class="still"><img src="images/stills/xiao-zhan1-10.jpg" alt="" loading="lazy" decoding="async"></div>
+                <div class="still"><img src="images/stills/xiao-zhan1-11.jpg" alt="" loading="lazy" decoding="async"></div>
+                <div class="still"><img src="images/stills/xiao-zhan1-12.jpg" alt="" loading="lazy" decoding="async"></div>
+                <div class="still"><img src="images/stills/xiao-zhan1-13.jpg" alt="" loading="lazy" decoding="async"></div>
+                <div class="still"><img src="images/stills/xiao-zhan1-14.jpg" alt="" loading="lazy" decoding="async"></div>
+                <div class="still"><img src="images/stills/xiao-zhan1-15.jpg" alt="" loading="lazy" decoding="async"></div>
+                <div class="still"><img src="images/stills/xiao-zhan1-16.jpg" alt="" loading="lazy" decoding="async"></div>
+                <div class="still"><img src="images/stills/xiao-zhan1-17.jpg" alt="" loading="lazy" decoding="async"></div>
+                <div class="still"><img src="images/stills/xiao-zhan1-18.jpg" alt="" loading="lazy" decoding="async"></div>
+                <div class="still"><img src="images/stills/xiao-zhan1-19.jpg" alt="" loading="lazy" decoding="async"></div>
+                <div class="still"><img src="images/stills/xiao-zhan1-20.jpg" alt="" loading="lazy" decoding="async"></div>
+                <div class="still"><img src="images/stills/xiao-zhan1-21.jpg" alt="" loading="lazy" decoding="async"></div>
+                <div class="still"><img src="images/stills/xiao-zhan1-22.jpg" alt="" loading="lazy" decoding="async"></div>
+                <div class="still"><img src="images/stills/xiao-zhan2-1.jpg" alt="" loading="lazy" decoding="async"></div>
+                <div class="still"><img src="images/stills/xiao-zhan2-2.jpg" alt="" loading="lazy" decoding="async"></div>
+                <div class="still"><img src="images/stills/xiao-zhan2-3.jpg" alt="" loading="lazy" decoding="async"></div>
+                <div class="still"><img src="images/stills/xiao-zhan2-4.jpg" alt="" loading="lazy" decoding="async"></div>
+                <div class="still"><img src="images/stills/xiao-zhan2-5.jpeg" alt="" loading="lazy" decoding="async"></div>
+                <div class="still"><img src="images/stills/xiao-zhan2-6.jpg" alt="" loading="lazy" decoding="async"></div>
+                <div class="still"><img src="images/stills/xiao-zhan2-7.jpg" alt="" loading="lazy" decoding="async"></div>
+                <div class="still"><img src="images/stills/xiao-zhan3-1.jpg" alt="" loading="lazy" decoding="async"></div>
+            </div>
+            <script>
+            /* repeat the set once for a seamless loop (the drift moves by -50%), and keep the drift speed the same
+               however many stills there are: ~1.38 s per still (29 stills took 40 s) */
+            (function () {
+                var strip = document.querySelector('.hero-strip'); if (!strip) return;
+                var stills = strip.querySelectorAll('.still'), n = stills.length;
+                stills.forEach(function (s) { var c = s.cloneNode(true), img = c.querySelector('img'); if (img) img.loading = 'lazy'; strip.appendChild(c); });
+                strip.style.animationDuration = (n * 40 / 29).toFixed(1) + 's';
+            })();
+            </script>
+        </div>
     
     <!-- Overlay with a semi-transparent background to ensure text readability -->
     <div class="header-overlay"></div>
@@ -1327,166 +1387,6 @@ if (location.hostname.includes('github.io') && !localStorage.getItem('cfBannerDi
 </script>
 
 
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    // Array of image paths for the background carousel - update with your image paths
-    const imagePaths = [
-        'images/stills/xiao-zhan1-1.jpg',
-        'images/stills/xiao-zhan1-2.jpg',
-        'images/stills/xiao-zhan1-3.jpg',
-        'images/stills/xiao-zhan1-4.jpg',
-        'images/stills/xiao-zhan1-5.jpg',
-        'images/stills/xiao-zhan1-6.jpg',
-        'images/stills/xiao-zhan1-7.jpg',
-        'images/stills/xiao-zhan1-8.jpg',
-        'images/stills/xiao-zhan1-9.jpg',
-        'images/stills/xiao-zhan1-10.jpg',
-        'images/stills/xiao-zhan1-11.jpg',
-        'images/stills/xiao-zhan1-12.jpg',
-        'images/stills/xiao-zhan1-13.jpg',
-        'images/stills/xiao-zhan1-14.jpg',
-        'images/stills/xiao-zhan1-15.jpg',
-        'images/stills/xiao-zhan1-16.jpg',
-        'images/stills/xiao-zhan1-17.jpg',
-        'images/stills/xiao-zhan1-18.jpg',
-        'images/stills/xiao-zhan1-19.jpg',
-        'images/stills/xiao-zhan2-1.jpg',
-        'images/stills/xiao-zhan2-2.jpg',
-        'images/stills/xiao-zhan2-3.jpg',
-        'images/stills/xiao-zhan2-4.jpg',
-        'images/stills/xiao-zhan2-5.jpeg',
-        'images/stills/xiao-zhan3-1.jpg'
-
-        // Add more images as needed
-    ];
-    
-    // Get the image strip container
-    const imageStrip = document.querySelector('.image-strip');
-    const carouselContainer = document.querySelector('.header-bg-carousel');
-    
-    if (!imageStrip || !carouselContainer) {
-        console.error('Carousel elements not found');
-        return;
-    }
-
-    // Clear any existing content
-    imageStrip.innerHTML = '';
-    
-    // Function to create a complete clone of all images
-    function createImageSet() {
-        const fragment = document.createDocumentFragment();
-        imagePaths.forEach((path, index) => {
-            const img = document.createElement('img');
-            img.src = path;
-            img.alt = `Xiao Zhan Photo ${index + 1}`;
-            img.className = 'carousel-image';
-            img.loading = 'eager'; // Prioritize loading
-            fragment.appendChild(img);
-        });
-        return fragment;
-    }
-    
-    // Add multiple sets of images (more than needed for safety)
-    imageStrip.appendChild(createImageSet());
-    imageStrip.appendChild(createImageSet());
-    imageStrip.appendChild(createImageSet());
-    imageStrip.appendChild(createImageSet()); // Extra set for absolute safety
-    
-    // Variables to track animation state
-    let animationId = null;
-    let isPaused = false;
-    let startTime = null;
-    let currentPosition = 0;
-    
-    // Pure JavaScript animation approach (more precise than CSS animations)
-    function animateCarousel(timestamp) {
-        if (isPaused) {
-            // If paused, just update startTime and continue the loop
-            animationId = requestAnimationFrame(animateCarousel);
-            return;
-        }
-        
-        if (!startTime) startTime = timestamp;
-        
-        // Calculate elapsed time
-        const elapsed = timestamp - startTime;
-        
-        // Get width of a single set
-        const singleSetWidth = imageStrip.scrollWidth / 4; // Four sets total
-        
-        // Calculate how long it should take to scroll through one set (in ms)
-        const scrollDuration = 30000; // 30 seconds to scroll through one set
-        
-        // Calculate new position
-        currentPosition = -(elapsed * singleSetWidth / scrollDuration);
-        
-        // Apply transform with hardware acceleration for smoothness
-        imageStrip.style.transform = `translate3d(${currentPosition}px, 0, 0)`;
-        
-        // If we've scrolled past the first set, reset to beginning
-        // We reset earlier than strictly necessary to ensure smoothness
-        if (Math.abs(currentPosition) >= singleSetWidth) {
-            // Reset time and position to create perfect loop
-            startTime = timestamp;
-            currentPosition = 0;
-            imageStrip.style.transform = `translate3d(0, 0, 0)`;
-        }
-        
-        // Continue animation loop
-        animationId = requestAnimationFrame(animateCarousel);
-    }
-    
-    // Preload all carousel images before starting animation
-    let imagesLoaded = 0;
-    const totalImages = imagePaths.length;
-    
-    function preloadImages() {
-        imagePaths.forEach(src => {
-            const img = new Image();
-            img.onload = () => {
-                imagesLoaded++;
-                if (imagesLoaded === totalImages) {
-                    // All images preloaded, now start animation
-                    animationId = requestAnimationFrame(animateCarousel);
-                    console.log('Carousel animation started');
-                }
-            };
-            img.onerror = () => {
-                console.error(`Failed to load image: ${src}`);
-                imagesLoaded++;
-                if (imagesLoaded === totalImages) {
-                    animationId = requestAnimationFrame(animateCarousel);
-                }
-            };
-            img.src = src;
-        });
-    }
-    
-    // Start preloading
-    preloadImages();
-    
-    // Pause animation when hovering over the header
-    document.querySelector('header').addEventListener('mouseenter', function() {
-        isPaused = true;
-    });
-    
-    // Resume animation when leaving the header
-    document.querySelector('header').addEventListener('mouseleave', function() {
-        isPaused = false;
-    });
-    
-    // Handle visibility changes (tab switching, etc.)
-    document.addEventListener('visibilitychange', function() {
-        if (document.hidden) {
-            // Page is hidden, pause animation
-            isPaused = true;
-        } else {
-            // Page is visible again, resume animation
-            isPaused = false;
-        }
-    });
-});
-</script>
 
 <!-- Add this JavaScript code -->
 <script>
